@@ -46,6 +46,20 @@ On Mac, watch a reply take shape. On iPhone, let the words change inside your dr
 
 **Private beta testing is open for both iOS and Android.** To try Diffusor, **[email the author, Yilong Li](mailto:yli758@wisc.edu?subject=Diffusor%20mobile%20beta)** with your platform and phone model. The iPhone results above are from Apple hardware.
 
+<table>
+<tr><th width="50%">Self-speculative decoding · Nemotron-3B</th><th width="50%">DFlash · Qwen3.5-4B</th></tr>
+<tr>
+<td align="center"><a href="./docs/product/assets/iphone15pro-nemotron-self-speculation.png"><img src="./docs/product/assets/iphone15pro-nemotron-self-speculation.png" width="300" alt="Nemotron has counted through 19 in iPhone chat; 20 is still on the separate Draft line."></a></td>
+<td align="center"><a href="./DFlash/assets/iphone15pro-dflash-live.png"><img src="./DFlash/assets/iphone15pro-dflash-live.png" width="300" alt="Qwen3.5 has verified the word Here; the DFlash drafter’s next words appear below as an unverified draft."></a></td>
+</tr>
+<tr>
+<td><strong>One model.</strong> Nemotron drafts several tokens, then checks them itself.</td>
+<td><strong>Two models.</strong> A diffusion drafter proposes a block; Qwen3.5 verifies it. Both run on Metal in this capture. <a href="./iphone/README.md#measured-on-iphone-15-pro">Compare with CrossInfer →</a></td>
+</tr>
+</table>
+
+*These earlier iPhone 15 Pro captures show the proposals separately so you can see the two methods at work. The current chat displays only confirmed text.*
+
 **2026-11-21 · [First Metal DFlash demo](./DFlash/README.md#on-device-results).** A diffusion drafter and a 4-bit target ran together on the iPhone GPU. The [Mac runtime](#mac-runtime) and iPhone app share a native decoding core; the [Mac GUI](#mac-gui) also gained a per-message mode picker.
 
 **2026-11-20 · AMD Radeon — release soon.** Nemotron-3B self-speculative decoding also ran end to end on the Radeon 8060S using ROCm. The ROCm and Windows CUDA providers are not public downloads.
@@ -103,19 +117,7 @@ In the **WebKit chat window**, open Nemotron-3B with Metal and pick **Diffusion*
 
 ### iPhone app
 
-**[Diffusor for iPhone](./iphone/README.md)** is the app; DiffusorRT is the engine. Choose **Self-Speculation** for Nemotron-3B, or compare **DFlash** and **DFlash (CrossInfer)** on the same Qwen3.5-4B target. These earlier iPhone 15 Pro captures show the proposals separately so you can see the two methods at work. The current chat displays only confirmed text.
-
-<table>
-<tr><th width="50%">Self-speculative decoding · Nemotron-3B</th><th width="50%">DFlash · Qwen3.5-4B</th></tr>
-<tr>
-<td align="center"><a href="./docs/product/assets/iphone15pro-nemotron-self-speculation.png"><img src="./docs/product/assets/iphone15pro-nemotron-self-speculation.png" width="300" alt="Nemotron has counted through 19 in iPhone chat; 20 is still on the separate Draft line."></a></td>
-<td align="center"><a href="./DFlash/assets/iphone15pro-dflash-live.png"><img src="./DFlash/assets/iphone15pro-dflash-live.png" width="300" alt="Qwen3.5 has verified the word Here; the DFlash drafter’s next words appear below as an unverified draft."></a></td>
-</tr>
-<tr>
-<td><strong>One model.</strong> Nemotron drafts several tokens, then checks them itself.</td>
-<td><strong>Two models.</strong> A diffusion drafter proposes a block; Qwen3.5 verifies it. Both run on Metal in this capture. <a href="./iphone/README.md#measured-on-iphone-15-pro">Compare with CrossInfer →</a></td>
-</tr>
-</table>
+**[Diffusor for iPhone](./iphone/README.md)** is the app; DiffusorRT is the engine. Choose **Self-Speculation** for Nemotron-3B, or compare **DFlash** and **DFlash (CrossInfer)** on the same Qwen3.5-4B target.
 
 **Try it in the 1.2a Pre-Release.** On iOS 18+, the included Qwen3.5 target and CrossInfer drafter let you start chatting without a separate model download. Open **Chat → Model & mode** to switch modes or add Nemotron-3B. Press **Stop** to keep the confirmed text. [Request beta access](#mobile-beta).
 
