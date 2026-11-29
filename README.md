@@ -4,8 +4,8 @@
 
 <h1>DiffusorRT</h1>
 <h3>Watch language take shape.</h3>
-<p>A local inference engine for diffusion language models. On iPhone, DiffusorRT can verify a whole block of proposed tokens in one pass.<br>
-With <strong>DFlash (CrossInfer)</strong>, the Apple Neural Engine drafts the block and the GPU checks it.</p>
+<p>Diffusion language models that run where you write.<br>
+On Mac, watch a reply take shape. On iPhone, let the words change inside your draft.</p>
 
 <p>
 <a href="https://github.com/jimmy-yilong-li/DiffusorRT/releases/tag/v0.2.6"><img src="https://img.shields.io/badge/SDK-0.2.6-6366f1?style=for-the-badge" alt="SDK 0.2.6"></a>
