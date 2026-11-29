@@ -4,13 +4,13 @@
 
 <h1>DiffusorRT</h1>
 <h3>Watch language take shape.</h3>
-<p>Diffusion language models that run where you write.<br>
-On Mac, watch a reply take shape. On iPhone, let the words change inside your draft.</p>
+<p>A local inference engine for diffusion language models. On iPhone, DiffusorRT can verify a whole block of proposed tokens in one pass.<br>
+With <strong>DFlash (CrossInfer)</strong>, the Apple Neural Engine drafts the block and the GPU checks it.</p>
 
 <p>
 <a href="https://github.com/jimmy-yilong-li/DiffusorRT/releases/tag/v0.2.6"><img src="https://img.shields.io/badge/SDK-0.2.6-6366f1?style=for-the-badge" alt="SDK 0.2.6"></a>
 <a href="./mac/README.md"><img src="https://img.shields.io/badge/macOS-Apple_Silicon-0891b2?style=for-the-badge" alt="macOS / Apple Silicon"></a>
-<a href="#iphone-app"><img src="https://img.shields.io/badge/iPhone-1.1_beta-087f73?style=for-the-badge" alt="iPhone app 1.1: collaborator beta"></a>
+<a href="#mobile-beta"><img src="https://img.shields.io/badge/iOS_%2B_Android-Join_the_beta-087f73?style=for-the-badge" alt="Join the iOS and Android private beta"></a>
 <a href="./windows/README.md"><img src="https://img.shields.io/badge/Windows-CUDA_Preview-334155?style=for-the-badge" alt="Windows CUDA development preview"></a>
 <a href="./LICENSE"><img src="https://img.shields.io/badge/SDK-Apache_2.0-64748b?style=for-the-badge" alt="Apache-2.0 SDK"></a>
 </p>
@@ -21,8 +21,8 @@ On Mac, watch a reply take shape. On iPhone, let the words change inside your dr
 <a href="#news"><strong>Milestone &amp; News</strong></a> ·
 <a href="#mac-runtime">Mac runtime</a> ·
 <a href="#mac-gui">Mac GUI</a> ·
-<a href="#iphone-app">iPhone app</a> ·
-<a href="./DFlash/">DFlash research</a> ·
+<a href="./iphone/README.md">iPhone app</a> ·
+<a href="#mobile-beta"><strong>Join the mobile beta</strong></a> ·
 <a href="#desktop-experience">Desktop gallery</a> ·
 <a href="#install">Install</a> ·
 <a href="#installation-experience">What to expect</a> ·
@@ -37,10 +37,16 @@ On Mac, watch a reply take shape. On iPhone, let the words change inside your dr
 ## News
 
 > [!IMPORTANT]
-> **◆ MILESTONE · November 21, 2026 — A new Mac runtime, a model picker in Mac chat, and DiffusorRT on iPhone.**
-> The [Mac runtime](#mac-runtime) and [iPhone app](#iphone-app) share a native decoding core. The [Mac GUI](#mac-gui) now lets you get a model and choose how it writes each reply. **These are collaborator previews, not a public release.** The current [public SDK download is still 0.2.6](https://github.com/jimmy-yilong-li/DiffusorRT/releases/tag/v0.2.6).
+> **◆ MILESTONE · November 29, 2026 — Cross-accelerator DFlash runs on iPhone.**
+> One iPhone 15 Pro, one 4-bit Qwen3.5-4B, the same 64-token arithmetic reply: **4.78 s** with ordinary autoregressive decoding, **2.13 s** with GPU DFlash and **2.43 s** with **CrossInfer**. That's about half the wait from Send to the finished answer on this prompt. [See the three-way comparison →](./iphone/README.md#measured-on-iphone-15-pro)
 
-**2026-11-21 · [DFlash on iPhone →](./DFlash/)** A 4-bit Qwen3.5-4B target and its diffusion drafter completed two replies **1.67× and 2.05× faster** than autoregressive decoding on iPhone 15 Pro. Our next research milestone is **Cross-Accelerator Inference**: draft on the Neural Engine and verify on the Metal GPU.
+**One phone, three ways to draft.** Nemotron-3B supports **self-speculative decoding**: it proposes and checks its own tokens, without a second model. With **DFlash**, a small diffusion model proposes blocks for Qwen3.5-4B to verify. **CrossInfer** runs that drafter on the Neural Engine and keeps the target on the Metal GPU. All three run locally in [Diffusor for iPhone](./iphone/README.md).
+
+### Mobile beta
+
+**Private beta testing is open for both iOS and Android.** To try Diffusor, **[email the author, Yilong Li](mailto:yli758@wisc.edu?subject=Diffusor%20mobile%20beta)** with your platform and phone model. The iPhone results above are from Apple hardware.
+
+**2026-11-21 · [First Metal DFlash demo](./DFlash/README.md#on-device-results).** A diffusion drafter and a 4-bit target ran together on the iPhone GPU. The [Mac runtime](#mac-runtime) and iPhone app share a native decoding core; the [Mac GUI](#mac-gui) also gained a per-message mode picker.
 
 **2026-11-20 · AMD Radeon — release soon.** Nemotron-3B self-speculative decoding also ran end to end on the Radeon 8060S using ROCm. The ROCm and Windows CUDA providers are not public downloads.
 
@@ -58,11 +64,11 @@ GitHub hosts the [software releases](https://github.com/jimmy-yilong-li/Diffusor
 |---|---|
 | **Run local inference on Mac** | [Download the public SDK wheel (0.2.6)](https://github.com/jimmy-yilong-li/DiffusorRT/releases/download/v0.2.6/diffusor_rt-0.2.6-py3-none-any.whl) · [Checksums](https://github.com/jimmy-yilong-li/DiffusorRT/releases/download/v0.2.6/SHA256SUMS-sdk-0.2.6.txt). Follow the [Apple Silicon install steps](#install) for MLX. This is a portable Python wheel, not a compiled Metal or CUDA provider. |
 | **Open the desktop GUI** | The [Mac chat window](./mac/README.md) ships in the SDK: install the GUI extra, then launch it with `diffusorrt gui`. The [Windows GUI](./windows/README.md) is a preview; there is no public CUDA bundle or standalone installer. |
-| **Try the new native runtime or iPhone app** | [Mac runtime preview](#mac-runtime) · [iPhone app gallery](#iphone-app). The native runtime binaries and standalone apps are not public downloads yet. The iPhone model packs below **are public now**. |
+| **Try the mobile apps or native Mac runtime** | [Request iOS or Android beta access](#mobile-beta) · [iPhone app guide](./iphone/README.md) · [Mac runtime preview](#mac-runtime). The public SDK and individual model packs are separate downloads. |
 
 ### iPhone model packs
 
-These are the **same pinned files the iPhone model picker downloads**, already prepared for DiffusorRT. No account or model conversion is needed. Start with 4-bit; choose FP16 if you want the unquantized 0.6B weights.
+These public packs are already prepared for DiffusorRT. No account or model conversion is needed. The iPhone pre-release includes its default Qwen3.5 chat model and CrossInfer drafter; the packs below are also available separately. For the 0.6B models, start with 4-bit or choose FP16 for unquantized weights.
 
 | Model | What it does | Download files |
 |---|---|---|
@@ -97,7 +103,7 @@ In the **WebKit chat window**, open Nemotron-3B with Metal and pick **Diffusion*
 
 ### iPhone app
 
-**Watch the draft before it becomes the reply.** In these iPhone 15 Pro captures, the lighter text is a proposal. Only verified tokens join the answer.
+**[Diffusor for iPhone](./iphone/README.md)** is the app; DiffusorRT is the engine. Choose **Self-Speculation** for Nemotron-3B, or compare **DFlash** and **DFlash (CrossInfer)** on the same Qwen3.5-4B target. These earlier iPhone 15 Pro captures show the proposals separately so you can see the two methods at work. The current chat displays only confirmed text.
 
 <table>
 <tr><th width="50%">Self-speculative decoding · Nemotron-3B</th><th width="50%">DFlash · Qwen3.5-4B</th></tr>
@@ -107,18 +113,16 @@ In the **WebKit chat window**, open Nemotron-3B with Metal and pick **Diffusion*
 </tr>
 <tr>
 <td><strong>One model.</strong> Nemotron drafts several tokens, then checks them itself.</td>
-<td><strong>Two models.</strong> A diffusion drafter proposes a block; Qwen3.5 verifies it. Both run on Metal in this capture. <a href="./DFlash/">More on DFlash →</a></td>
+<td><strong>Two models.</strong> A diffusion drafter proposes a block; Qwen3.5 verifies it. Both run on Metal in this capture. <a href="./iphone/README.md#measured-on-iphone-15-pro">Compare with CrossInfer →</a></td>
 </tr>
 </table>
 
-**Chat and Polish · 1.1 beta 1, build 2.** The app on iPhone 15 Pro ships without weights. In **Chat → Model & mode**, download the **581 MB, 4-bit Qwen3 MDLM** once; chat and writing then work offline. A diffusion reply fills in across the canvas. Press **Stop** and the already confirmed, visible text stays in the chat.
+**Try it in the 1.2a Pre-Release.** On iOS 18+, the included Qwen3.5 target and CrossInfer drafter let you start chatting without a separate model download. Open **Chat → Model & mode** to switch modes or add Nemotron-3B. Press **Stop** to keep the confirmed text. [Request beta access](#mobile-beta).
 
 In **Polish** on iOS 18+, select a phrase inside an email draft. MDLM reads the words on both sides and fills only that gap. Accept the edit, undo it or keep your original. This is inside the app, not a system Mail extension. An illustration:
 
 > Hi Maya, **`▧ ▧ ▧ ▧`**. Could we meet on Friday?<br>
 > Hi Maya, **I won’t be able to make it today**. Could we meet on Friday?
-
-For chat, Nemotron-3B offers the same three decoding modes on the phone. Qwen3.5-4B runs autoregressively on its own; add the optional **303 MB DFlash drafter** to try paired draft-and-verify decoding. The iPhone app is not on TestFlight or the App Store.
 
 ### Measured on hardware
 
