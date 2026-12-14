@@ -2,7 +2,7 @@
 
 **The Neural Engine drafts. The GPU verifies. The reply stays on your iPhone.** Diffusor is the app; DiffusorRT is the local inference engine behind it. With **DFlash (CrossInfer)**, a small diffusion model drafts several tokens at once on the Apple Neural Engine. Qwen3.5-4B checks the block on the Metal GPU, so one pass can confirm several words' worth of text.
 
-**1.2a Pre-Release · [Request an iOS beta invite from Yilong Li](mailto:yli758@wisc.edu?subject=Diffusor%20iOS%20beta)**. Include your iPhone model. There's also an [Android private beta](../README.md#mobile-beta).
+**We’re looking for beta testers for Diffusor 1.4 on iPhone.** [Email Yilong Li](mailto:yli758@wisc.edu?subject=Diffusor%20iOS%20beta) with your iPhone model to request an invite. [Android beta →](../README.md#mobile-beta)
 
 ## Choose how the phone decodes
 
