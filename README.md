@@ -1,6 +1,7 @@
 <div align="center">
 
-<h1><img src="./docs/product/assets/diffusorrt-logo.png" width="42" alt=""> DiffusorRT</h1>
+<img src="./docs/product/assets/diffusorrt-logo.png" width="288" alt="">
+<h1>DiffusorRT</h1>
 <h3>Diffusion language models. Local hardware. One runtime.</h3>
 
 <p>
