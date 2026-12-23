@@ -13,7 +13,7 @@
 <a href="./INDEX.md">Docs</a>
 </p>
 
-<p><a name="mobile-beta"></a><strong>We’re looking for iPhone and Android beta testers.</strong> <a href="mailto:yli758@wisc.edu?subject=Diffusor%20mobile%20beta">Email Yilong Li</a> with your phone model to request an invite.</p>
+<p><strong><a href="https://apps.apple.com/app/id6839914398">iPhone: Free on the App&nbsp;Store</a></strong> &nbsp;·&nbsp; <a name="mobile-beta"></a><a href="mailto:yli758@wisc.edu?subject=Diffusor%20Android%20beta">Android beta</a></p>
 
 <img src="./docs/product/assets/diffusorrt-mac-iphone.png" width="100%" alt="The native Mac GUI fills in Python code with block diffusion. On iPhone, DFlash (CrossInfer) drafts and verifies a reply about attention.">
 
@@ -42,7 +42,7 @@
 **2026-12-22 &nbsp;·&nbsp; Diffusor 1.4 for iPhone is now available for free on the [App Store](https://apps.apple.com/app/id6839914398).**
 Ask about a photo, polish a draft, or chat with your meeting notes. The models run on your iPhone.
 
-**2026-12-14 &nbsp;·&nbsp; [Diffusor 1.4 for iPhone](./iphone/README.md) is in device testing.**
+**2026-12-14 &nbsp;·&nbsp; [Diffusor 1.4 for iPhone](./iphone/README.md) entered device testing.**
 The direct Metal test build runs without MLX or llama.cpp. CrossInfer pairs our Metal engine with a Core ML drafter on the Apple Neural Engine.
 
 **2026-12-13 &nbsp;·&nbsp; More models on native Metal.**
@@ -86,7 +86,9 @@ The Snapdragon preview can resume interrupted model downloads, check device comp
 **Turn a meeting into a conversation.** Record a discussion, open its notes and ask *“What did we decide?”* Then draft a follow-up email and polish one sentence before sending it. Speech, photos and text are processed on the phone.
 
 <p align="center">
-<a href="./iphone/README.md"><img src="./docs/product/assets/diffusor-iphone-1.4.png" width="100%" alt="Diffusor 1.4 preview: choose a model, watch the draft and verify counter, then ask about meeting notes."></a>
+<a href="./iphone/README.md"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/62/30/46/623046ef-bfda-be93-ae2b-33be06be49d5/01-ask-about-your-meeting.png/600x0w.jpg" width="25%" alt="Ask about decisions and action items in a saved meeting."></a>
+<a href="./iphone/README.md"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/04/7b/a9/047ba96c-1603-d296-3514-c71992ddf99d/02-chat-with-text.png/600x0w.jpg" width="25%" alt="Chat with a passage of text attached to a question."></a>
+<a href="./iphone/README.md"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c4/62/6a/c4626a8e-ba1e-03ee-9228-28aadbc2bbe4/03-model-settings.png/600x0w.jpg" width="25%" alt="Choose a model and adjust thinking and response length."></a>
 </p>
 
 | In the app | What you can do |
@@ -161,27 +163,32 @@ The Mac engine can also open **prepacked 4-bit weights** without quantizing them
 
 ## Downloads
 
-GitHub hosts the [software releases](https://github.com/jimmy-yilong-li/DiffusorRT/releases); our [Hugging Face repositories](https://huggingface.co/jimmylearnML) host the ready-to-load model packs. Download only the models you want.
+GitHub hosts the [SDK releases](https://github.com/jimmy-yilong-li/DiffusorRT/releases), and [Hugging Face](https://huggingface.co/jimmylearnML) hosts the model packs. The iPhone app needs neither a computer nor the SDK.
 
 | What you want | Where to get it |
 |---|---|
+| **Get Diffusor for iPhone** | [Free on the App Store](https://apps.apple.com/app/id6839914398) · [iPhone guide](./iphone/README.md) · [Support](./iphone/Support.md) |
 | **Run local inference on Mac** | [Download the public SDK wheel (0.2.6)](https://github.com/jimmy-yilong-li/DiffusorRT/releases/download/v0.2.6/diffusor_rt-0.2.6-py3-none-any.whl) · [Checksums](https://github.com/jimmy-yilong-li/DiffusorRT/releases/download/v0.2.6/SHA256SUMS-sdk-0.2.6.txt). Follow the [Apple Silicon install steps](#install) for MLX. This is a portable Python wheel, not a compiled Metal or CUDA provider. |
 | **Open the desktop GUI** | The [Mac chat window](./mac/README.md) ships in the SDK: install the GUI extra, then launch it with `diffusorrt gui`. The [Windows GUI](./windows/README.md) is a preview; there is no public CUDA bundle or standalone installer. |
-| **Try the mobile apps or native Mac runtime** | [Request iOS or Android beta access](#mobile-beta) · [iPhone app guide](./iphone/README.md) · [Mac runtime preview](#mac-runtime). The public SDK and individual model packs are separate downloads. |
+| **Try the Android beta** | [Email Yilong Li](mailto:yli758@wisc.edu?subject=Diffusor%20Android%20beta) with your Android phone model to request an invite. |
+| **Explore the native Mac runtime** | [Mac runtime preview](#mac-runtime). The public SDK and individual model packs are separate downloads. |
 
 ### iPhone model packs
 
-These public packs are already prepared for DiffusorRT. No account or model conversion is needed. The iPhone pre-release includes its default Qwen3.5 chat model and CrossInfer drafter; the packs below are also available separately. For the 0.6B models, start with 4-bit or choose FP16 for unquantized weights.
+On supported iPhones, Diffusor includes Qwen3.5-4B, its photo encoder and the CrossInfer drafter. You don’t need to download them again. On lower-memory iPhones, choose a compact model during setup (about 581 MB). For other models, open **Chat → Model & mode**. Add Whisper from **Private Meeting** when you want to record.
 
 | Model | What it does | Download files |
 |---|---|---|
 | **Qwen3 MDLM · 0.6B** | Diffusion chat and in-place editing | [4-bit · 581 MB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3-MDLM-0.6B-Q4/tree/cf81b92b97162d9ae4a3bb5c6248030d24cfbbe5) · [FP16 · 1.21 GB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3-MDLM-0.6B/tree/a93203090ac497fe8392197c5c2d6b5790120a90) |
 | **Qwen3 BD3LM · 0.6B** | Block diffusion chat | [4-bit · 581 MB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3-BD3LM-0.6B-Q4/tree/46b8da273e7effefd1f4c951077eb88ae0a5808a) · [FP16 · 1.21 GB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3-BD3LM-0.6B/tree/4176d8e2f120a886dfdc522f1db3feed762ed395) |
 | **Nemotron-Labs-Diffusion · 3B** | One model for diffusion, self-speculation and autoregressive chat | [4-bit · 2.76 GB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Nemotron-Labs-Diffusion-3B-Q4/tree/0343d805c686cc0fb714bc64cc0e58d5ed2737df) |
-| **Qwen3.5 · 4B target** | Run autoregressively on its own, or verify DFlash proposals | [4-bit · 2.40 GB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3.5-4B-Q4/tree/30e5b29b98ece19fe5490e00e7fe94b8113a6358) |
-| **DFlash drafter for Qwen3.5** | Optional Metal drafter. Install the Qwen3.5 target above first. | [4-bit · 303 MB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3.5-4B-DFlash-Q4/tree/062263e612c4e322656d51be45e912f9e611b441) |
+| **Qwen3.5 · 4B** | Chat, photo questions and DFlash verification | [4-bit · 2.40 GB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3.5-4B-Q4-Photo/tree/4ddfef40a87f756f1ea07841a1a301f21f09b252) |
+| **Vision encoder** | Encode photos for Qwen3.5 | [668 MB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3.5-4B-Vision-ANE/tree/8c33baee0f783bf0a2058b2f15e2064d51d445bc) |
+| **CrossInfer drafter** | Draft on the Apple Neural Engine for Qwen3.5 | [4-bit · 617 MB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3.5-4B-DFlash-ANE-Q4/tree/650adf23a97d6d1edc8f45f2ab1700eb73514c90) |
+| **Metal DFlash drafter** | Optional GPU drafter for the same Qwen3.5 model | [4-bit · 303 MB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Qwen3.5-4B-DFlash-Q4/tree/062263e612c4e322656d51be45e912f9e611b441) |
+| **Whisper large-v3-turbo** | Optional speech recognition for Private Meeting | [1.12 GB](https://huggingface.co/jimmylearnML/DiffusorRT-iPhone-Whisper-large-v3-turbo/tree/e3d2c400584f1a0e61a251ef3f7a737d26434a9f) |
 
-In the iPhone preview, choose **Chat → Model & mode → Download**. To download a complete pack on your computer, use the Hugging Face CLI. For example:
+To download a complete pack on your computer, use the Hugging Face CLI. For example:
 
 ```bash
 hf download jimmylearnML/DiffusorRT-iPhone-Qwen3-MDLM-0.6B-Q4 \
