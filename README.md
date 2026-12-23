@@ -39,6 +39,9 @@
 
 ## News
 
+**2026-12-22 &nbsp;·&nbsp; Diffusor 1.4 for iPhone is now available for free on the [App Store](https://apps.apple.com/app/id6839914398).**
+Ask about a photo, polish a draft, or chat with your meeting notes. The models run on your iPhone.
+
 **2026-12-14 &nbsp;·&nbsp; [Diffusor 1.4 for iPhone](./iphone/README.md) is in device testing.**
 The direct Metal test build runs without MLX or llama.cpp. CrossInfer pairs our Metal engine with a Core ML drafter on the Apple Neural Engine.
 
